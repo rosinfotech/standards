@@ -6,6 +6,30 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.12.0] - 2026-12-15
+
+### Changed
+
+- The Git Manager and the Git Flow Expert merged into the Makefile Git Flow Manager: one role asset tightly bound to the makefile framework repository (https://github.com/rosinfotech/makefile) - the framework embedding and the full command surface, the three skills, the five flow variants with the team selection profiles and the per-variant contracts, the task and hotfix cycles, the flow invariants, the seal as the sole versioning act with the versioning granularity, the fragments lifecycle and the repository marker with its content format, the project setup, the commit preparation and the initialization flows (Rules #2610031647, #2610082250; the asset AGENTS-STANDARD-MAKEFILE-GIT-FLOW-MANAGER.md);
+
+- The base git prohibition became the default discipline: it yields only to a role's declared git-write discipline - the explicit override declaration "this role's git-write discipline overrides the base git section within this role's scope", a silent priority does not exist; the commit/push wrappers (a make target, a script, an alias) joined the prohibition; the section renamed from "the absolute prohibition" to "the default prohibition" (Rules #2609262015, #2609262010; the assets AGENTS-STANDARD-BASE.md, AGENTS-STANDARD-HARNESS.md; the terminology synchronized into Rules #2609271528, #2610082250, #2612152118);
+
+- The BASE asset lost the makefile-repository coupling: the `.makefile/` project marker removed, the `make git_flow_commit_push` name replaced by the generic wrapper enumeration, the "CHANGELOG/skill artifacts" wording became "the commit artifacts" (Rules #2609262015, #2610031855; the asset AGENTS-STANDARD-BASE.md);
+
+- The catalog synchronized with the assets: the composition precedence gained its single exception - the yielded git-write domain; the engineering roles listing gained the CLI engineer and the makefile engineer; the functional roles listing renamed to the Makefile Git Flow Manager; the README index updated (Rules #2609262010, #2609271528);
+
+- The vendored makefile framework refreshed 0.4.0 -> 0.6.0: the git_flow_push family - the merge-request iteration command (the `.makefile/vendor/rosinfotech/` tree, the Makefile standalone block).
+
+### Added
+
+- The Makefile Engineer role: the framework command development - the command anatomy (the `lib_*.sh` split, the pass-through pattern, the terminal `%::` rule, `cliParseArgs`), the new-command checklist, the blast-radius testing (a self-contained command - its own tests; the git_flow scripts and `lib_git_flow.sh` - the full matrix; `lib_cli.sh` - the output regression; a release - three consecutive clean full-matrix runs), the dog-food versioning (Rule #2612152118; the asset AGENTS-STANDARD-ENGINEER-MAKEFILE.md);
+
+- The Makefile Args source rule: the contract gained its catalog base - the single input channel binds the framework and the consumer commands equally, the framework flag dictionary is reserved against consumer collisions, the consumer pass-through pattern is fixed; the asset renamed AGENTS-STANDARD-MAKE-ARGS.md -> AGENTS-STANDARD-MAKEFILE-ARGS.md (Rule #2612152129).
+
+### Removed
+
+- The Git Flow Expert and the Git Manager assets - superseded by the Makefile Git Flow Manager (the assets AGENTS-STANDARD-GIT-FLOW-EXPERT.md, AGENTS-STANDARD-GIT-MANAGER.md).
+
 ## [0.11.0] - 2026-11-21
 
 ### Changed

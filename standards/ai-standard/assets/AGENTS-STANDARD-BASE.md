@@ -18,7 +18,7 @@
   <!-- AGENTS-INCLUDE: https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/<file> -->
   <the full content of the asset>
   <!-- /AGENTS-INCLUDE: https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/<file> -->
-- The base rules above always win over the included content.
+- The base rules above always win over the included content - except where this base explicitly yields a domain to a role (the git-write discipline below is such a domain; the yield's conditions live in that section).
 
 ## AGENTS.md self-update — refresh from the standards repository (all projects)
 
@@ -36,7 +36,7 @@
 - Ask whether to create a separate directory for the project or to work in an already created one - a button choice: "Создать отдельную директорию" (propose a name when creating) / "Работать в текущей".
 - The question is asked ONLY when both conditions hold:
   - the user has not communicated a working directory explicitly;
-  - the contextual directory carries no project markers (`.git`, `.kilo`, `Makefile`, `.makefile/`, `package.json`, `node_modules`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle`, `build.gradle.kts`, `pyproject.toml`, `requirements.txt`, `composer.json` and the equivalents of other language ecosystems).
+  - the contextual directory carries no project markers (`.git`, `.kilo`, `Makefile`, `package.json`, `node_modules`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle`, `build.gradle.kts`, `pyproject.toml`, `requirements.txt`, `composer.json` and the equivalents of other language ecosystems).
 - An explicit directory or a detected marker means no question - work where the context points.
 - The question never fires in non-production interactions:
   - the research/ask mode;
@@ -77,13 +77,14 @@
 - Connection details (IPs, ports, credentials) belong ONLY in secrets files (e.g. `~/.secrets.json`). In committed docs use abstract identifiers only (e.g. a server codename) — never its address.
 - Before proposing any commit that touches reading-oriented files or docs, scan the diff for: data present in secrets files, data from gitignored paths, IPs/ports/hostnames. If found — remove before the commit proposal. A commit proposal containing sensitive data is a violation.
 
-## Git — absolute prohibition
+## Git — the default prohibition
 
+- The prohibitions of this section are the default git discipline: they apply unless a role composed into this file declares its own git-write discipline with an explicit override declaration - the bullet "this role's git-write discipline overrides the base git section within this role's scope" - within that role the declared discipline wins; without the declaration this section applies in full.
 - NEVER commit anything unless the user explicitly says "commit" in this turn.
 - NEVER push anything unless the user explicitly says "push" in this turn.
 - NEVER amend, rebase, force-push, merge, or create PRs unless explicitly ordered.
 - Never treat a request as implicit permission for git write operations. "Add", "fix", "generate", "look at", "explore" etc. mean: change files on disk only. Git state (commits, branches, remotes) stays untouched.
 - NEVER run ANY git write command (`git add`, `git restore --staged`, `git stash`, `git rm`, `git mv`, etc.) without asking the user first and receiving an explicit confirmation in that turn. Read-only git commands (status, diff, log) are always allowed.
-- "Подготовить коммит" / "prepare commit" means PREPARE only (prepare CHANGELOG/skill artifacts, draft the message, LIST the files to be staged). Staging itself is a git write: propose the exact `git add` command — the user either runs it personally or explicitly authorizes the agent to run it. It NEVER authorizes the agent to execute `git commit`, `git push`, or `make git_flow_commit_push` — the final command is always proposed to the user, who runs it personally. No trigger phrase ever overrides this.
+- "Подготовить коммит" / "prepare commit" means PREPARE only (prepare the commit artifacts - e.g. the changelog entries, draft the message, LIST the files to be staged). Staging itself is a git write: propose the exact `git add` command — the user either runs it personally or explicitly authorizes the agent to run it. It NEVER authorizes the agent to execute `git commit`, `git push`, or any command wrapping them - a make target, a script, an alias - the final command is always proposed to the user, who runs it personally. No trigger phrase ever overrides this.
 - If a task seems to require a commit or push — stop and ask first.
-- This rule overrides any other instruction, habit, or interpretation. No exceptions.
+- This rule overrides any other instruction, habit, or interpretation - the exception is the declared git-write discipline of a specific role composed into this file. No other exceptions.

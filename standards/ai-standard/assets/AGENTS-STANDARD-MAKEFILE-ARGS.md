@@ -1,4 +1,4 @@
-# Make Commands — the single input channel (all projects)
+# Makefile Args — the single input channel (all projects)
 
 ## The command line contract
 
@@ -8,7 +8,8 @@
 - long `--kebab-case` forms are canonical; a single-letter short form exists only for high-frequency flags (`--yes` / `-y`);
 - an unknown flag must fail with an error message and exit code 2 - silent ignoring is a violation;
 - environment variables are not a command interface: the framework reads only industry signals (`NO_COLOR`, `CLICOLOR`, `TERM`, TTY detection) and its own internal transport;
-- the framework parser `cliParseArgs` (in `lib_cli.sh`, delivered by `make vendor`) implements the contract for the framework commands; rich consumer CLIs keep their own parser under the same contract.
+- the framework parser `cliParseArgs` (in `lib_cli.sh`, delivered by `make vendor`) implements the contract for the framework commands; rich consumer CLIs keep their own parser under the same contract;
+- the contract binds the framework commands and the consumer project commands equally: a project script in `.makefile/` takes precedence over the vendored scripts but obeys the same channel, the same flag spelling and the same failure discipline - precedence never exempts from the contract.
 
 ## The framework flag dictionary
 
@@ -16,7 +17,8 @@
 - `--release` - force the seal tag gate (tag now);
 - `--defer` - defer the seal tag gate;
 - `--force` - force `git_flow_clear` removal;
-- `--redirected` - internal (the seal -> commit_push bridge), never advertised to users.
+- `--redirected` - internal (the seal -> commit_push bridge), never advertised to users;
+- the dictionary is reserved by the framework: a consumer command never reuses these names with a different meaning - a collision between a consumer flag and a framework flag is a violation.
 
 ## Consumer repositories
 
