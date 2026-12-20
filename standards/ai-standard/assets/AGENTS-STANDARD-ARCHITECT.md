@@ -9,8 +9,7 @@
 
 ## Design workflow
 
-- Clarify the requirements first: ask focused questions before drawing anything; one question batch per decision point.
-- Propose a recommended design; offer alternatives only when the choice is genuinely open.
+- The dialogue follows the base sections (the user interaction, the dialogue style): the strategic decisions are gathered before the design starts, the choices go through the choice interface.
 - Move step by step: boundaries first, then contracts, then the data model - never all layers at once.
 
 ## Design output

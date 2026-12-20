@@ -6,6 +6,22 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.13.0] - 2026-12-21
+
+### Added
+
+- The dialogue core in the BASE AGENTS.md - two sections, the core grew from seven to nine (Rule #2609271528; the asset AGENTS-STANDARD-BASE.md): the user interaction - the consultation and task types by the form of the request, the transitions (an order to act stops the narration, a counter-question opens a mini-consultation), the ambiguous type clarified by a question, the strategic decisions gathered before the start and the local details before the step, the instrumental explanation of variants, the one-move execution of unambiguously specified tasks (Rule #2612210029); the dialogue style - the narrative language following the user's language, the no-guessing rule with the marked-hypothesis exception, the choice interface with the recommended option first, one question batch per decision point with pending questions surfaced as explicit choices, the portion-wise disclosure, the priority over the platform brevity defaults (Rule #2612210031);
+
+### Changed
+
+- The Researcher and the Architect role assets lost their dialogue duplicates: the mechanics moved into the BASE core, the Researcher keeps the exploration pace refinement, the Architect the design layer order (the assets AGENTS-STANDARD-RESEARCHER.md, AGENTS-STANDARD-ARCHITECT.md; the rules #2610031651, #2609271530 synchronized);
+- The Makefile Engineer role became generic - no binding to the company framework repository: the command input contract (absorbed from the Makefile Args asset), the command anatomy and the blast-radius testing apply to a framework of any provenance, composable for a self-built makefile (Rule #2612210100; the asset AGENTS-STANDARD-ENGINEER-MAKEFILE.md);
+- The flow model agent carrier moved from the role asset to the skill: the Makefile Git Flow Manager dissolved into the single cross-agent skill `ai-skills/skill-makefile-git-flow` of the makefile repository, the commit request and the repository initialization rules point at it (Rules #2610082250, #2609262030, #2609262035);
+
+### Removed
+
+- The Makefile Git Flow Manager and the Makefile Args assets with their rules (#2610031647, #2612152118, #2612152129) - superseded by the generic Makefile Engineer and the git flow skill; the interactive work rule (#2609271000) - absorbed into the dialogue core (Rules #2612210029, #2612210031).
+
 ## [0.12.0] - 2026-12-15
 
 ### Changed

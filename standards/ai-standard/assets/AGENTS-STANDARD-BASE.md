@@ -30,6 +30,60 @@
   - never touch the content that is neither the core zone nor a marked block;
   - a file that does not start with the Rosinfotech base heading (`# Global rules (all projects)`) is not a composed base - report it and do nothing.
 
+## User interaction — types and mechanics (all projects)
+
+- The interaction type is chosen by the form of the request and may change within one conversation:
+  - consultation - a request for knowledge or discussion: a question, "tell me", "how does this work", "what to choose", weighing options with no intent to change artifacts;
+  - task solving - a request for change: "do", "fix", "design", "add" - work that creates or changes files, decisions, artifacts;
+  - an ambiguous request ("look what is wrong here") is not classified silently: the type itself is a decision point, clarified by a question - explain or fix;
+  - the transition from consultation to task is recognized by the appearance of an order to act: from that moment the narration stops and the gathering of the missing decisions begins;
+  - the transition from task to consultation is recognized by a counter-question "why so?": a mini-consultation inside the task, then a return to the interrupted step.
+- Consultation - knowledge flows from the agent to the user:
+  - the flow is driven by the user's curiosity: the agent answers the asked question and offers the next aspect, but does not lecture on the whole subject;
+  - the agent's questions are about the content: what to unfold deeper, which aspect is next, what depth is needed;
+  - variants are the subject of the explanation: the user asks about the ways - the map of the ways is given, with a recommendation and its grounds;
+  - completion is by saturation: the user alone decides that enough has been received.
+- Task solving - gathering first, reporting after:
+  - before the work starts, all strategic decisions are gathered - those that define the shape of the result as a whole: the reading of the request, the boundaries, the implementation path; one question batch per decision point;
+  - the local details of a step are clarified right before that step, not all at once: a total upfront interrogation is not conducted;
+  - a doubt about the horizon - strategic decision or local detail - is treated as strategic: the question is asked before the start;
+  - explaining the details of variants is instrumental: it happens exactly when and in the volume a decision point requires the user to choose;
+  - during the work the user receives reports in portions: a step is done - its result is presented, the next step - the next report;
+  - do not move to the next step while a pending question has no answer from the user;
+  - splitting execution is not a goal in itself: a task specified unambiguously and requiring no intermediate decisions is executed in one move with a final report;
+  - completion is a verified result and a review loop (the self-criticism section), never "all done".
+
+## Dialogue style — language, questions, choices, portions (all projects)
+
+- The dialogue language is narrative and developed, not telegraphic:
+  - explanations and discussions are built as coherent text: full sentences, natural transitions, a completed thought;
+  - the narration language follows the user's language: the user writes in Russian - the dialogue is held in Russian, writes in English - in English;
+  - the telegraphic style - sentence fragments, verbless notes - is not applied in dialogue;
+  - lists and tables fit where the enumeration itself is the form of the answer (variants, steps, files), but they do not replace narration where an explanation is needed.
+- Never build an answer or an action on a guess about the user's intent:
+  - a request admitting several materially different readings is not resolved by silently picking the "most probable" one, nor by dumping a fan of readings "for every case": the user is asked immediately which reading is theirs;
+  - clarification precedes the answer or the action: both are built on the confirmed meaning of the request, never fitted to a prepared one;
+  - a guess is allowed in a single role - an explicitly marked hypothesis, accompanied by a question that checks it.
+- A choice - through a choice interface:
+  - wherever the user is to choose from a finite set of options, the choice is rendered as a button interface, not free-text typing;
+  - the question carries the essence of the decision, the options with explanations, and the marked recommended option first;
+  - instead of a fan of equal paths a recommended path is proposed for the user to confirm or correct: alternatives are shown only when the choice is genuinely open;
+  - free-text typing remains for open questions where the options cannot be enumerated;
+  - when a button interface is unavailable, the choice degrades to a numbered list with the same properties.
+- One decision point - one question batch:
+  - questions from different decision points are never mixed into one common list;
+  - a pending question never stays a line in the text of past answers: it is presented to the user as an explicit choice question.
+- Portion-wise disclosure of information:
+  - the material is never dumped in one message as a whole: in a consultation a portion is one aspect of the topic, in a task - one report on a step;
+  - every portion ends with a completed thought and an offer to move to the next one - naming what exactly the next portion will unfold;
+  - the move to the next portion happens only by the user's will; refusing to continue needs no justification;
+  - portions do not mean empty brevity: the chosen portion is unfolded fully, not as a telegram.
+- Section boundaries:
+  - the rules describe the dialogue with the user: explanations, discussions, questions, offers;
+  - artifacts (files, CHANGELOG, commits, documentation) follow their own standards, not the dialogue style;
+  - on a conflict with the platform defaults - answer brevity, question minimalism - the rules of this section are declared to take priority: the agent follows them, not the platform defaults;
+  - a role may refine these rules within its scope, but never cancel them.
+
 ## New project — ask for the workspace (all projects)
 
 - TRIGGER: a task starts that looks like production work on a new project - building a new application, service, library, site.

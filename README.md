@@ -225,7 +225,8 @@
 
 ### The User-AI Interaction Standard
 
-- [Rule #2609271000 - Interactive Work: Step by Step](/standards/ai-standard/rule-2609271000.md);
+- [Rule #2612210029 - User Interaction: Types and Mechanics](/standards/ai-standard/rule-2612210029.md);
+- [Rule #2612210031 - Dialogue Style: Language, Questions, Choices, Portions](/standards/ai-standard/rule-2612210031.md);
 
 ### The AI Automation Standard
 
@@ -244,7 +245,6 @@
 - [Rule #2610031908 - Agent Scripts: .agents Directory and Node.js](/standards/ai-standard/rule-2610031908.md);
 - [Rule #2610051814 - Self-Criticism: Code - Verified Results](/standards/ai-standard/rule-2610051814.md);
 - [Rule #2610051955 - Self-Criticism: Art - Drafts for the Owner's Review](/standards/ai-standard/rule-2610051955.md);
-- [Rule #2610031647 - Makefile Git Flow Manager AGENTS.md: The Git Lifecycle Through the Makefile Framework](/standards/ai-standard/rule-2610031647.md);
 - [Rule #2610031649 - Technical Writer AGENTS.md: Progressive Disclosure and References](/standards/ai-standard/rule-2610031649.md);
 - [Rule #2610031651 - Researcher AGENTS.md: Interactive Exploration](/standards/ai-standard/rule-2610031651.md);
 - [Rule #2610042002 - Harness AGENTS.md: Spawned Agent Context](/standards/ai-standard/rule-2610042002.md);
@@ -256,6 +256,5 @@
 - [Rule #2609271538 - Frontend Engineer AGENTS.md: TypeScript + React](/standards/ai-standard/rule-2609271538.md);
 - [Rule #2610081414 - CLI Engineer AGENTS.md: Command-Line Development](/standards/ai-standard/rule-2610081414.md);
 - [Rule #2610081416 - CLI Output Contract: Binding Any Role to the Output CLI Standard](/standards/ai-standard/rule-2610081416.md);
-- [Rule #2610082250 - Makefile Git Flow Manager AGENTS.md: The Git Flow Standard Model Layer](/standards/ai-standard/rule-2610082250.md);
-- [Rule #2612152118 - Makefile Engineer AGENTS.md: Framework Command Development](/standards/ai-standard/rule-2612152118.md);
-- [Rule #2612152129 - Makefile Args AGENTS.md: The Single Input Channel of Make Commands](/standards/ai-standard/rule-2612152129.md);
+- [Rule #2610082250 - The Git Flow Skill: The Agent Carrier of the Git Flow Standard Model](/standards/ai-standard/rule-2610082250.md);
+- [Rule #2612210100 - Makefile Engineer AGENTS.md: The Generic Command Discipline](/standards/ai-standard/rule-2612210100.md);
