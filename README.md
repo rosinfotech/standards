@@ -258,3 +258,4 @@
 - [Rule #2610081416 - CLI Output Contract: Binding Any Role to the Output CLI Standard](/standards/ai-standard/rule-2610081416.md);
 - [Rule #2610082250 - The Git Flow Skill: The Agent Carrier of the Git Flow Standard Model](/standards/ai-standard/rule-2610082250.md);
 - [Rule #2612210100 - Makefile Engineer AGENTS.md: The Generic Command Discipline](/standards/ai-standard/rule-2612210100.md);
+- [Rule #2612261957 - Project Engineer AGENTS.md: The Project Context](/standards/ai-standard/rule-2612261957.md);

@@ -6,6 +6,12 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.14.0] - 2026-12-26
+
+### Added
+
+- The Project Engineer role: the Project Context keeper - the systematized project description, the implementation plan split into load-aware batches (the functionality set, the estimated user load, the geo-distribution of the load) with the entities through TypeScript, the data structures through UML (the relationships and the potential indexes included) and the infrastructure architecture, and the resource registry (the git repositories, the servers, the accounts, the media files, the incoming documents) requested from the supervisors or documented with where each missing resource can be obtained; the Context lives in a dedicated repository in the supervisors' language, carrying the same content in two representations kept in sync - the reading one (`README.md` plus `docs/`: markdown with mermaid diagrams, the sub-agents' working basis) and the presentation one (the `html/` directory with `index.html`: html + javascript, dynamic diagrams, the Medeo font, hosted on one of the project hosts); `README.md` carries the explicit routing instruction - the sub-agents read only `README.md` and `docs/`, the `html/` directory is not for the agents; their unanswered questions return into the Context; the role implements nothing and manages no sub-agents - the management stays with the user and the team-lead; the base git prohibition applies in full (Rule #2612261957; the asset AGENTS-STANDARD-PROJECT-ENGINEER.md);
+
 ## [0.13.0] - 2026-12-21
 
 ### Added
