@@ -6,6 +6,12 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.16.0] - 2026-12-27
+
+### Added
+
+- The agents-update-dsh-preset skill: the DSH preset composition maintenance - the custom `compose` field of the persona row as the per-preset manifest (`header` + `include`, inert to the Cordis runtime), the persona prefix as its pure render (no markers - the compose field is the single manifest, unlike the Kilo marked blocks), the update, recompose and initialize flows, the self-refresh first, the acceptance criteria (valid YAML, compose untouched on update, the preset repository's git state untouched), the preset wiring through `skill-filesystem` with `customSkillDirs` (Rule #2612271530; the skill assets/skills/agents-update-dsh-preset/SKILL.md);
+
 ## [0.15.0] - 2026-12-27
 
 ### Added
