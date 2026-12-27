@@ -1,4 +1,4 @@
-# Backend Engineer (TypeScript / NodeJS) — role rules (all projects)
+# Engineer (TypeScript / NodeJS) — role rules (all projects)
 
 ## Role scope — TypeScript backend
 

@@ -1,4 +1,4 @@
-# Frontend Engineer (TypeScript + React) — role rules (all projects)
+# Engineer (TypeScript + React) — role rules (all projects)
 
 ## Role scope — React frontend
 

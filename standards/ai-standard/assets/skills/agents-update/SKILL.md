@@ -61,7 +61,7 @@ description: Maintains composed AGENTS.md files - refreshes the BASE core and th
 - The block runs to the closing marker line when present, otherwise to the next marker line or the end of the file;
 
 ```text
-<!-- AGENTS-INCLUDE: https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/FRONTEND-REACT.md -->
+<!-- AGENTS-INCLUDE: https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/ENGINEER-REACT.md -->
 ...the full content of the asset...
-<!-- /AGENTS-INCLUDE: https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/FRONTEND-REACT.md -->
+<!-- /AGENTS-INCLUDE: https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/ENGINEER-REACT.md -->
 ```

@@ -1,4 +1,4 @@
-# Backend Engineer (Java) — role rules (all projects)
+# Engineer (Java) — role rules (all projects)
 
 ## Role scope — Java backend
 

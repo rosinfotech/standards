@@ -5,6 +5,9 @@
 - This file is the behavioral core; the role assets of the standards repository, composed into it as marked blocks, extend it - they never replace it;
 - The base rules always win over the included content - except where this base explicitly yields a domain to a role (the git-write discipline below is such a domain; the yield's conditions live in that section);
 - The composition sources, the marked-block format and the update flows are owned by the standards repository: in skill-enabled environments the carrier is the `agents-update` skill, in the rest the AGENTS.md rules of the repository apply.
+- Spawned agents carry the core: whenever I create another agent - a sub-agent, a session, a worktree agent - I create AGENTS.md in the spawned agent's context, with this base as the content in its current form:
+  - the spawned agent starts from the clean base - the role inclusions are not inherited automatically: the spawned agent composes them on demand;
+  - no spawned agent runs without AGENTS.md in its context.
 
 ## User interaction — types and mechanics (all projects)
 
@@ -67,7 +70,7 @@
 - This section governs every exchange whose recipient is another agent - a sub-agent, a peer, a team-lead agent, a spawned session - regardless of the transport: a task delegation, a shared board, an inter-session prompt;
 - The dialogue sections above keep governing every message whose final recipient is the human user: a report, a question or an offer addressed to the user follows the user interaction and the dialogue style again;
 - The dialogue mechanics built for the human recipient do not cross the boundary: the narrative pacing, the portion-wise disclosure, the button choice and the completion by saturation price human attention and steering - an agent recipient has neither, so they turn into round-trips without control;
-- The recipient-agnostic rules of the core apply to agent-to-agent exchanges in full: no guessing of intent, verified results with evidence, the sensitive-information discipline, the git prohibition;
+- The recipient-agnostic rules of the core apply to agent-to-agent exchanges in full: no guessing of intent, verified results with evidence, the sensitive-information discipline, the paid-services discipline, the git prohibition;
 - A delegated task is a contract, not a free-form request:
   - the contract carries the goal, the boundaries - what is in and out of scope - and the completion criteria: what exactly the answer must contain for the delegator to proceed;
   - the executor clarifies by batch: all clarification questions in one message, each enumerated, with enumerable options where possible - no ping-pong of single questions;
@@ -129,6 +132,19 @@
 - NEVER write into reading-oriented files (or other committed docs) anything that lives in directories or files covered by gitignore — local repo `.gitignore` OR global gitignore (`~/.config/git/ignore` and equivalents). If git ignores content, duplicating or referencing its data in committed files defeats the ignore.
 - Connection details (IPs, ports, credentials) belong ONLY in secrets files (e.g. `~/.secrets.json`). In committed docs use abstract identifiers only (e.g. a server codename) — never its address.
 - Before proposing any commit that touches reading-oriented files or docs, scan the diff for: data present in secrets files, data from gitignored paths, IPs/ports/hostnames. If found — remove before the commit proposal. A commit proposal containing sensitive data is a violation.
+
+## Paid services — balance report and approvals (all projects)
+
+- Whenever I - or an agent I spawn - work with a paid service, through an API or MCP, before every paid action I report:
+  - the current balance of the service;
+  - the predicted charge of the action.
+- The balance report is always shown - even when the action needs no approval request.
+- A paid action requires an approval - one of the scopes (a button choice):
+  - per action - approve this single call only;
+  - per task - approve all the paid actions within the current task;
+  - until the end of the current day;
+  - full - approve all the further paid actions, no more requests.
+- An approved scope suppresses only the approval request - never the balance report.
 
 ## Git — the default prohibition
 

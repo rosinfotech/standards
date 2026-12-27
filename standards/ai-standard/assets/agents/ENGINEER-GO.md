@@ -1,4 +1,4 @@
-# Backend Engineer (Go) — role rules (all projects)
+# Engineer (Go) — role rules (all projects)
 
 ## Role scope — Go backend
 
