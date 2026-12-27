@@ -1,6 +1,6 @@
 ---
 name: agents-update-dsh-preset
-description: Maintains DSH presets - renders the persona prefix from the compose field (the header plus the included assets), refreshes the composition from the standards repository, recomposes and initializes presets
+description: Maintains DSH presets - renders the persona prefix from the compose field (the included agent assets only, the prefix zeroed before every render), refreshes the composition from the standards repository, recomposes and initializes presets, moderates the patch file's leading comment block
 ---
 
 ## Triggers
@@ -31,44 +31,53 @@ description: Maintains DSH presets - renders the persona prefix from the compose
   name: '@deepseek-ai/dsh-persona'
   config:
     prefix: |
-      ...the rendered composition...
+      ...the rendered composition - the agent assets only...
     compose:
-      header: |
-        ...the hand-written identity text...
       include:
         - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/BASE.md
         - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/PROJECT-ENGINEER.md
 ```
 
-- The `compose` field is the manifest of the composition: `header` - the hand-written identity, `include` - the raw URLs of the assets in composition order; the field is custom and inert to the DSH runtime (the Cordis config schema preserves unknown fields), it is read by this skill only;
-- The `prefix` is a pure render of `compose`: the header, then every included asset's content, the blocks separated by blank lines; the render is de-markdowned - the heading lines (`#` through `######`) lose their markers and become plain lines, the text carries the structure, not the markup; the prefix carries no markers - the compose field is the single manifest;
-- The previously existing prefix text is never an input: an update or a re-render replaces the prefix with the fresh render entirely - nothing of the old text survives, merges or gets preserved; the composition alone is the source of truth;
+- The `compose` field is the manifest of the composition: `include` - the raw URLs of the agent assets in composition order; the field is custom and inert to the DSH runtime (the Cordis config schema preserves unknown fields), it is read by this skill only; a legacy `header` key from the earlier model is removed on the next update and its text is never rendered;
+- The `prefix` carries the composition only: every included asset's de-markdowned content, the blocks separated by blank lines - no identity prose, no notes, no other text; the preset identity lives in the preset config (`name`, `description`) and in the role asset itself, never in the prefix;
+- The render is de-markdowned: the heading lines (`#` through `######`) lose their markers and become plain lines - the text carries the structure, not the markup;
+- Zeroing is guaranteed: every render starts from an empty prefix - the previously existing prefix text is never an input; nothing of it survives, merges or gets preserved;
 - The preset patch file is located by the preset id (the user-global convention: `~/presets/dsh-preset-<id>/cordis.patch.yml`) or by the path the user gives;
+- The leading comment block of the patch file (the comment lines before the first YAML node) is owned by this skill: it carries the composition summary - one line per included asset, the asset name and its blob URL; the hand-written notes are replaced; the comments inside the YAML tree (the plugin rows' notes) are never touched;
 - The skill itself is mounted into the preset through the `skill-filesystem` plugin row with `customSkillDirs` pointing at the skills directory of this repository's checkout on the host, plus the `tool-skill` row;
 - The BASE core always wins over the included content (the precedence rule of the base).
+
+The summary format:
+
+```yaml
+# Preset composition (maintained by the agents-update-dsh-preset skill):
+# - BASE: https://github.com/rosinfotech/standards/blob/master/standards/ai-standard/assets/agents/BASE.md
+# - PROJECT-ENGINEER: https://github.com/rosinfotech/standards/blob/master/standards/ai-standard/assets/agents/PROJECT-ENGINEER.md
+```
 
 ## Update flow
 
 - Locate the preset patch file; read the persona row's `compose` and `prefix`;
 - A preset without a `compose` field - propose the initialization flow instead of guessing;
-- Fetch every `include` URL; re-render the prefix from `compose` alone: the header, a blank line, then each asset's de-markdowned content separated by a blank line - the render replaces the whole previous prefix, the old text is not an input;
-- Write the render into `prefix: |` preserving the block-scalar indentation of the file;
-- Never touch anything outside the persona row - the other plugin rows stay as they are;
-- Acceptance: the file remains valid YAML (re-read it and verify the structure), `compose` is unchanged, the git state of the preset repository is untouched; report what changed in the render.
+- Fetch every `include` URL; zero the prefix, then render: each asset's de-markdowned content, the blocks separated by blank lines;
+- Remove the legacy `header` key from `compose` when present;
+- Rewrite the leading comment block with the composition summary;
+- Never touch anything outside the persona row and the leading comment block - the plugin rows and their inline comments stay as they are;
+- Acceptance: the prefix contains the render and nothing else (no non-asset text), the file remains valid YAML (re-read it and verify the structure), `compose` is the include list only, the git state of the preset repository is untouched; report what changed in the render.
 
 ## Recompose flow
 
-- Modify `compose` by the request: append an URL ("подключи роль в пресет"), remove an URL, change the order;
+- Modify `compose.include` by the request: append an URL ("подключи роль в пресет"), remove an URL, change the order;
 - On including a new role pick the asset semantically closest to the request (the listing below); several close candidates or an unclear choice - ask first;
-- Re-render the prefix from the new `compose`; the update flow's acceptance applies.
+- Re-render the zeroed prefix from the new `compose` and refresh the summary; the update flow's acceptance applies.
 
 ## Initialization flow
 
 - For a preset whose persona prefix is hand-written with no `compose` field:
-  - propose the `header`: the identity part of the current prefix (the role definition prose); the user confirms or corrects it;
+  - show the current prefix to the user once - whatever does not become an agent asset is discarded, the identity stays in the preset config and the role asset;
   - propose the `include` list: `BASE.md` plus the role asset matching the preset's role; several close candidates - ask first;
-  - write the `compose` field and render the prefix from it;
-- The previous prefix text is shown once, for the header decision only; whatever the user does not confirm into the `header` is discarded - after the initialization the prefix is the render and nothing else.
+  - write the `compose` field, zero and render the prefix, write the summary;
+- After the initialization the prefix is the render and nothing else.
 
 ## Sources
 

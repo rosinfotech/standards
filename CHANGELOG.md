@@ -6,6 +6,12 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.17.0] - 2026-12-27
+
+### Changed
+
+- The agents-update-dsh-preset render model: the persona prefix carries the agent-asset composition only - the `header` key is removed from the `compose` manifest (a legacy key is dropped on the next update, its text is never rendered), the preset identity lives in the preset config and the role asset, not in the prefix; the zeroing is guaranteed - every render starts from an empty prefix; the skill now owns the leading comment block of the preset patch file - rewritten to the composition summary (one line per included asset, the name and the blob URL), the hand-written notes are replaced, the inline comments of the YAML tree are never touched (Rule #2612271530; the skill assets/skills/agents-update-dsh-preset/SKILL.md);
+
 ## [0.16.1] - 2026-12-27
 
 ### Fixed
