@@ -6,6 +6,12 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.20.1] - 2026-12-27
+
+### Fixed
+
+- The DSH Engineer delegation fallback: when no preset matches the task's role, the subagent spawns with the deliberate default preset - the user-global convention `dsh-preset-default` - instead of inheriting the parent's composition; the fallback is still stated in the delegation report, the silent inheritance prohibition unchanged (Rule #2612271653; the asset agents/ENGINEER-DSH.md);
+
 ## [0.20.0] - 2026-12-27
 
 ### Added
