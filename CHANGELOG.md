@@ -6,6 +6,12 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.16.1] - 2026-12-27
+
+### Fixed
+
+- The agents-update-dsh-preset render discipline: the previously existing prefix text is never an input - the render replaces it entirely, the composition alone is the source of truth; the render is de-markdowned - the heading lines lose their `#` markers and become plain lines, the text carries the structure, not the markup (Rule #2612271530; the skill assets/skills/agents-update-dsh-preset/SKILL.md);
+
 ## [0.16.0] - 2026-12-27
 
 ### Added
