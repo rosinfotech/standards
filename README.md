@@ -227,6 +227,7 @@
 
 - [Rule #2612210029 - User Interaction: Types and Mechanics](/standards/ai-standard/rule-2612210029.md);
 - [Rule #2612210031 - Dialogue Style: Language, Questions, Choices, Portions](/standards/ai-standard/rule-2612210031.md);
+- [Rule #2612271627 - Agent-to-Agent Communication: Protocol, Not Dialogue](/standards/ai-standard/rule-2612271627.md);
 
 ### The AI Automation Standard
 
