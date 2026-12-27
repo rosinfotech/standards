@@ -241,6 +241,7 @@
 - [Rule #2609262010 - The AGENTS.md Model: Base and Roles](/standards/ai-standard/rule-2609262010.md);
 - [Rule #2609271528 - The BASE AGENTS.md: Composition](/standards/ai-standard/rule-2609271528.md);
 - [Rule #2610031427 - AGENTS.md Inclusions: Role Assets from the Standards Repository](/standards/ai-standard/rule-2610031427.md);
+- [Rule #2612271422 - The agents-update Skill: Composition Maintenance and the Manifest](/standards/ai-standard/rule-2612271422.md);
 - [Rule #2610031855 - New Project: Ask for the Workspace](/standards/ai-standard/rule-2610031855.md);
 - [Rule #2610031908 - Agent Scripts: .agents Directory and Node.js](/standards/ai-standard/rule-2610031908.md);
 - [Rule #2610051814 - Self-Criticism: Code - Verified Results](/standards/ai-standard/rule-2610051814.md);

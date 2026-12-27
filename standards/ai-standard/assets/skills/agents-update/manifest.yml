@@ -1,0 +1,15 @@
+# The registry of the composed AGENTS.md files: the path to an AGENTS.md
+# plus the includes - the raw URLs of its included assets in composition
+# order. Local state of the clone; updated by the agents-update skill.
+- path: /Users/aeza/.config/kilo/AGENTS.md
+  includes:
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/ARCHITECT.md
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/BACKEND-GO.md
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/BACKEND-JAVA.md
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/BACKEND-TYPESCRIPT.md
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/FRONTEND-REACT.md
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/RESEARCHER.md
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/TECHNICAL-WRITER.md
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/ENGINEER-CLI.md
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/HARNESS.md
+    - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/ENGINEER-MAKEFILE.md

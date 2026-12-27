@@ -1,34 +1,10 @@
 # Global rules (all projects)
 
-## AGENTS.md inclusions — role assets from the standards repository (all projects)
+## Composition — the base and the included roles
 
-- TRIGGER: whenever the user asks to "подключи роль", "включи агентов", "include agents", "обнови включения" or "update inclusions" for this AGENTS.md.
-- The inclusion sources are the role assets of the `rosinfotech/standards` repository (branch `master`), the directory `standards/ai-standard/assets/`, the files matching `AGENTS-*.md`.
-- The link base:
-  - the listing: `https://api.github.com/repos/rosinfotech/standards/contents/standards/ai-standard/assets`;
-  - the raw form: `https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/<file>`.
-- On the trigger:
-  - refresh the link base first: fetch the listing and filter the `AGENTS-*.md` files;
-  - update first: replace every existing marked block with the current content fetched from its URL;
-  - then pick the asset semantically closest to the user's request (by the file name and the role it encodes); several close candidates or an unclear choice — ask the user (button choice) before including;
-  - fetch the selected asset and append it as a marked block at the end of this file, after the base content;
-  - a source URL that is unreachable — report it and leave its block untouched;
-  - never modify anything outside the marked blocks.
-- The marked block format (the full source URL in both markers):
-  <!-- AGENTS-INCLUDE: https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/<file> -->
-  <the full content of the asset>
-  <!-- /AGENTS-INCLUDE: https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/<file> -->
-- The base rules above always win over the included content - except where this base explicitly yields a domain to a role (the git-write discipline below is such a domain; the yield's conditions live in that section).
-
-## AGENTS.md self-update — refresh from the standards repository (all projects)
-
-- TRIGGER: whenever the user asks to "обнови AGENTS.md", "обнови свои правила", "update your AGENTS.md" - the full refresh of everything this file takes from the standards repository (unlike "обнови включения", which refreshes the inclusion blocks only).
-- On the trigger:
-  - fetch the current base asset: `https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/AGENTS-STANDARD-BASE.md`;
-  - replace the core zone - everything from the file start to the first inclusion marker, or the whole file when no inclusions exist - with the fetched content;
-  - then update every marked inclusion block from its URL (the inclusions section above);
-  - never touch the content that is neither the core zone nor a marked block;
-  - a file that does not start with the Rosinfotech base heading (`# Global rules (all projects)`) is not a composed base - report it and do nothing.
+- This file is the behavioral core; the role assets of the standards repository, composed into it as marked blocks, extend it - they never replace it;
+- The base rules always win over the included content - except where this base explicitly yields a domain to a role (the git-write discipline below is such a domain; the yield's conditions live in that section);
+- The composition sources, the marked-block format and the update flows are owned by the standards repository: in skill-enabled environments the carrier is the `agents-update` skill, in the rest the AGENTS.md rules of the repository apply.
 
 ## User interaction — types and mechanics (all projects)
 

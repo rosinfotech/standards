@@ -6,6 +6,17 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.15.0] - 2026-12-27
+
+### Added
+
+- The agents-update skill: the AGENTS.md composition maintenance moved out of the BASE core into the cross-environment skill `assets/skills/agents-update/` - the update and the inclusion flows stated as intent plus acceptance criteria (the LLM is the executor, no rigid algorithms), the self-refresh first (the runtime copy of `SKILL.md` re-syncs from the repository on every activation, the local `manifest.yml` never touched by it), the manifest `manifest.yml` as the registry of the composed AGENTS.md files (the path plus the includes in composition order; the repository copy is the seed, the runtime copy is the live registry), the legacy URL migration of the former flat layout, the environment wiring (Kilo - a copy in the user-level `~/.kilo/skills/`, DSH - `customSkillDirs` of the `skill-filesystem` plugin row) (Rule #2612271422; the skill assets/skills/agents-update/SKILL.md, manifest.yml);
+
+### Changed
+
+- The assets layout: the role assets moved from the flat `assets/` directory into `assets/agents/` with the `AGENTS-STANDARD-` prefix dropped (AGENTS-STANDARD-BASE.md -> agents/BASE.md and so on); the skills got their own `assets/skills/` subdirectory; the living rule references synchronized (Rule #2610031427);
+- The BASE core lost the two mechanics sections - the inclusions and the self-update: the core is behavior only, now eight sections starting with the Composition precedence section; the update flows live in the agents-update skill (Rules #2609271528, #2610031427, #2612271422; the asset agents/BASE.md).
+
 ## [0.14.0] - 2026-12-26
 
 ### Added
