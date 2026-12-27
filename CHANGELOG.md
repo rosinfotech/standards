@@ -6,6 +6,12 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.20.0] - 2026-12-27
+
+### Added
+
+- The DSH Engineer role: the delegation discipline on the DeepSeek Harness - a spawned subagent takes the preset matching the task's role (the `agentPreset` parameter of the spawn; its omission and every fork inherit the parent's active composition - the harness default, never a decision), the deliberate fallback with the report when no matching preset exists, the ask-first rule on several close candidates, the child prompt carrying the task contract of the agent-to-agent core section rather than the parent's rules or identity; the preset file maintenance stays with the agents-update-dsh-preset skill (Rule #2612271653; the asset agents/ENGINEER-DSH.md);
+
 ## [0.19.0] - 2026-12-27
 
 ### Added

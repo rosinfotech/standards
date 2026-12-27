@@ -261,3 +261,4 @@
 - [Rule #2612210100 - Makefile Engineer AGENTS.md: The Generic Command Discipline](/standards/ai-standard/rule-2612210100.md);
 - [Rule #2612261957 - Project Engineer AGENTS.md: The Project Context](/standards/ai-standard/rule-2612261957.md);
 - [Rule #2612271640 - Harness Dissolution: Paid Services and the Spawned-Agent Mandate in the Core](/standards/ai-standard/rule-2612271640.md);
+- [Rule #2612271653 - DSH Engineer AGENTS.md: Delegation Through the Matching Preset](/standards/ai-standard/rule-2612271653.md);
