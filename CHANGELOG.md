@@ -6,6 +6,12 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.18.0] - 2026-12-27
+
+### Added
+
+- The preamble, the description moderation and the language rule in the agents-update-dsh-preset skill: the render opens with the persona line (e.g. `You are a project engineer and you follow the instructions below`) derived from the composition - `BASE.md` is the core, not a persona; the first role asset of `compose.include` defines the primary persona; several role assets form the symbiosis ("project engineer and backend engineer"); the preset config's `description` is re-synthesized from the same persona definition on every render (the roster card matches the composition), the `name` and the other config fields stay untouched; everything the skill renders and moderates - the preamble, the `description`, the composition summary - follows the language of the composed agent instructions (Rule #2612271530; the skill assets/skills/agents-update-dsh-preset/SKILL.md);
+
 ## [0.17.0] - 2026-12-27
 
 ### Changed
