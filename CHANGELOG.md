@@ -6,6 +6,16 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [0.20.2] - 2027-01-01
+
+### Added
+
+- The project workspace section in the Project Engineer role: the project is conducted in a workspace - a plain directory that is not a git repository itself - carrying `repositories/` (the clones of the project's repositories: the Context repository and the implementation repositories), `worktrees/` (the worktrees of the repositories' branches, the direct subdirectories named exactly as the repositories) and the optional `.secrets.json` (the project's secrets outside every repository, never entering any commit) (Rule #2612261957);
+
+### Changed
+
+- The Project Engineer role asset renamed into the ENGINEER-* family: agents/PROJECT-ENGINEER.md -> agents/ENGINEER-PROJECT.md; the rule text and the agents-update-dsh-preset skill examples follow the rename (Rule #2612261957);
+
 ## [0.20.1] - 2026-12-27
 
 ### Fixed

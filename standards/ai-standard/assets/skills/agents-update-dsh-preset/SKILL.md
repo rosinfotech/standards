@@ -35,13 +35,13 @@ description: Maintains DSH presets - renders the persona prefix from the compose
     compose:
       include:
         - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/BASE.md
-        - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/PROJECT-ENGINEER.md
+        - https://raw.githubusercontent.com/rosinfotech/standards/master/standards/ai-standard/assets/agents/ENGINEER-PROJECT.md
 ```
 
 - The `compose` field is the manifest of the composition: `include` - the raw URLs of the agent assets in composition order; the field is custom and inert to the DSH runtime (the Cordis config schema preserves unknown fields), it is read by this skill only; a legacy `header` key from the earlier model is removed on the next update and its text is never rendered;
 - The `prefix` carries the composition only: the preamble line, then every included asset's de-markdowned content, the blocks separated by blank lines - no other text;
 - The language rule: everything this skill renders and moderates - the preamble, the preset config's `description`, the composition summary - follows the language of the composed agent instructions (the language the role assets are written in);
-- The preamble is rendered, not hand-written: one line naming the persona and binding it to the instructions (e.g. `You are a project engineer and you follow the instructions below`); the persona derives from the role assets of the composition: `BASE.md` is the core, not a persona; the first role asset of `compose.include` defines the primary persona; several role assets form the symbiosis - e.g. PROJECT-ENGINEER plus ENGINEER-JAVA renders as "project engineer and engineer (Java)";
+- The preamble is rendered, not hand-written: one line naming the persona and binding it to the instructions (e.g. `You are a project engineer and you follow the instructions below`); the persona derives from the role assets of the composition: `BASE.md` is the core, not a persona; the first role asset of `compose.include` defines the primary persona; several role assets form the symbiosis - e.g. ENGINEER-PROJECT plus ENGINEER-JAVA renders as "project engineer and engineer (Java)";
 - The preset identity lives in the preset config (`name`, `description`) and in the role asset itself; the config's `description` is moderated by this skill: on every render it is re-synthesized from the same persona definition (the role assets' scope sections) so the roster card matches the composition; the `name` and the other config fields stay untouched;
 - The render is de-markdowned: the heading lines (`#` through `######`) lose their markers and become plain lines - the text carries the structure, not the markup;
 - Zeroing is guaranteed: every render starts from an empty prefix - the previously existing prefix text is never an input; nothing of it survives, merges or gets preserved;
@@ -55,7 +55,7 @@ The summary format:
 ```yaml
 # Preset composition (maintained by the agents-update-dsh-preset skill):
 # - BASE: https://github.com/rosinfotech/standards/blob/master/standards/ai-standard/assets/agents/BASE.md
-# - PROJECT-ENGINEER: https://github.com/rosinfotech/standards/blob/master/standards/ai-standard/assets/agents/PROJECT-ENGINEER.md
+# - ENGINEER-PROJECT: https://github.com/rosinfotech/standards/blob/master/standards/ai-standard/assets/agents/ENGINEER-PROJECT.md
 ```
 
 ## Update flow

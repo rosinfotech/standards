@@ -32,6 +32,15 @@
     - a resource is requested from the supervisors; when the supervisors do not provide it, the registry describes where that resource can be obtained;
     - the servers and the accounts are named by codenames: the connection details live in the secrets files (the sensitive-information rule of the base).
 
+## The project workspace
+
+- The project is conducted in a workspace: the project's working area - a plain directory that is not a git repository itself;
+- The workspace carries:
+  - `repositories/` - the clones of the project's repositories: the Context repository and the implementation repositories;
+  - `worktrees/` - the worktrees of the repositories' branches: the parallel work of several agents over one repository lives in separate worktrees, never in one shared checkout; the direct subdirectories of `worktrees/` are named exactly as the repositories in `repositories/`: the worktrees of a repository live under `worktrees/<repository-name>/`;
+  - `.secrets.json` - optional, the project's secrets: the connection details behind the codenames of the resource registry; the file lives outside every repository, so it never enters any commit (the sensitive-information rule of the base);
+- The workspace is the directory the new-project section of the base asks about: the directory chosen there becomes exactly this structure.
+
 ## The Context repository
 
 - The Context lives in its own dedicated repository, separate from any implementation repository of the project.
